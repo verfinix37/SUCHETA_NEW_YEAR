@@ -192,9 +192,17 @@ const slides=[...document.querySelectorAll('.slide')];let current=0;
 const bar=document.getElementById('bar'),counter=document.getElementById('counter'),prev=document.getElementById('prev'),next=document.getElementById('next');
 function show(n){current=Math.max(0,Math.min(slides.length-1,n));slides.forEach((s,i)=>s.classList.toggle('active',i===current));bar.style.width=((current+1)/slides.length*100)+'%';counter.textContent=String(current+1).padStart(2,'0')+' / '+String(slides.length).padStart(2,'0');prev.disabled=current===0;next.disabled=current===slides.length-1;}
 prev.onclick=()=>show(current-1);next.onclick=()=>show(current+1);
-document.getElementById('again').onclick=()=>{
-  resetLetter();
-  show(0);
+document.getElementById('again').onclick = () => {
+
+    // Reset the letter and envelope
+    resetLetter();
+
+    // Reset the gift box
+    document.getElementById('giftReveal').classList.remove('show');
+
+    // Return to the first slide
+    show(0);
+
 };
 document.addEventListener('keydown',e=>{if(e.key==='ArrowRight')show(current+1);if(e.key==='ArrowLeft')show(current-1)});
 const music=document.getElementById('bgMusic'),musicBtn=document.getElementById('music');let playing=false;
